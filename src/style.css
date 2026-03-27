@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Blue Palette */
+    --brand-50: 214 100% 97%;
+    --brand-100: 214 95% 93%;
+    --brand-200: 213 97% 87%;
+    --brand-300: 212 96% 78%;
+    --brand-400: 213 94% 68%;
+    --brand-500: 217 91% 60%;
+    --brand-600: 221 83% 53%;
+    --brand-700: 224 76% 48%;
+    --brand-800: 226 71% 40%;
+    --brand-900: 224 64% 33%;
+
+    /* Surfaces */
+    --surface: 220 20% 97%;
+    --surface-elevated: 0 0% 100%;
+    --surface-overlay: 0 0% 100%;
+
+    /* Content */
+    --content: 222 47% 11%;
+    --content-secondary: 215 16% 47%;
+    --content-tertiary: 214 14% 64%;
+    --content-inverse: 0 0% 100%;
+
+    /* Sidebar */
+    --sidebar-bg: 224 64% 17%;
+    --sidebar-text: 214 32% 75%;
+    --sidebar-text-active: 0 0% 100%;
+    --sidebar-item-hover: 224 50% 22%;
+    --sidebar-item-active: 221 83% 53%;
+
+    /* Stat Colors */
+    --stat-blue: 217 91% 60%;
+    --stat-blue-bg: 214 100% 97%;
+    --stat-green: 142 71% 45%;
+    --stat-green-bg: 138 76% 97%;
+    --stat-amber: 38 92% 50%;
+    --stat-amber-bg: 48 96% 97%;
+    --stat-purple: 262 83% 58%;
+    --stat-purple-bg: 263 70% 97%;
+
+    /* Borders */
+    --border-default: 214 32% 91%;
+    --border-light: 214 20% 95%;
+
+    /* Status */
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --danger: 0 84% 60%;
+
+    /* Shadows */
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+    --shadow-card-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -3px rgba(0, 0, 0, 0.04);
+    --shadow-stat: 0 4px 16px -2px rgba(37, 99, 235, 0.08);
+
+    /* Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(224, 76%, 48%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(224, 64%, 20%), hsl(224, 64%, 14%));
+    --gradient-stat-blue: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(213, 94%, 68%));
+    --gradient-stat-green: linear-gradient(135deg, hsl(142, 71%, 45%), hsl(160, 64%, 50%));
+    --gradient-stat-amber: linear-gradient(135deg, hsl(38, 92%, 50%), hsl(48, 96%, 53%));
+    --gradient-stat-purple: linear-gradient(135deg, hsl(262, 83%, 58%), hsl(280, 70%, 63%));
+
+    /* Transitions */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    background-color: hsl(var(--surface));
+    color: hsl(var(--content));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--content-tertiary));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--content-secondary));
+  }
+}
+
+@layer components {
+  .card-base {
+    @apply bg-surface-elevated rounded-xl shadow-card;
+    border: 1px solid hsl(var(--border-light));
+    transition: var(--transition-smooth);
+  }
+  .card-base:hover {
+    @apply shadow-card-hover;
+  }
+
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  }
+
+  .table-header {
+    @apply text-xs font-semibold uppercase tracking-wider;
+    color: hsl(var(--content-tertiary));
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success {
+    @apply badge;
+    background-color: hsl(var(--stat-green-bg));
+    color: hsl(var(--stat-green));
+  }
+  .badge-warning {
+    @apply badge;
+    background-color: hsl(var(--stat-amber-bg));
+    color: hsl(var(--stat-amber));
+  }
+  .badge-danger {
+    @apply badge;
+    background-color: hsl(0, 84%, 97%);
+    color: hsl(var(--danger));
+  }
+  .badge-info {
+    @apply badge;
+    background-color: hsl(var(--stat-blue-bg));
+    color: hsl(var(--stat-blue));
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium cursor-pointer;
+    color: hsl(var(--sidebar-text));
+    transition: var(--transition-fast);
+  }
+  .nav-item:hover {
+    background-color: hsl(var(--sidebar-item-hover));
+  }
+  .nav-item-active {
+    background-color: hsl(var(--sidebar-item-active));
+    color: hsl(var(--sidebar-text-active));
+  }
+
+  /* Fade in animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-count-up {
+    animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg;
+    background: hsl(var(--brand-500));
+    color: hsl(var(--content-inverse));
+    transition: var(--transition-fast);
+  }
+  .btn-primary:hover {
+    background: hsl(var(--brand-600));
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg;
+    background: hsl(var(--surface-elevated));
+    color: hsl(var(--content-secondary));
+    border: 1px solid hsl(var(--border-default));
+    transition: var(--transition-fast);
+  }
+  .btn-secondary:hover {
+    color: hsl(var(--content));
+    background: hsl(var(--surface));
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg;
+    background: hsl(var(--danger));
+    color: hsl(var(--content-inverse));
+    transition: var(--transition-fast);
+  }
+  .btn-danger:hover {
+    opacity: 0.9;
+  }
+
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+
+  /* Form */
+  .form-input {
+    @apply w-full px-3 py-2 text-sm rounded-lg;
+    background: hsl(var(--surface-elevated));
+    color: hsl(var(--content));
+    border: 1px solid hsl(var(--border-default));
+    transition: var(--transition-fast);
+  }
+  .form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px hsla(var(--brand-500), 0.15);
+    border-color: hsl(var(--brand-400));
+  }
+  .form-input::placeholder {
+    color: hsl(var(--content-tertiary));
+  }
+
+  .form-label {
+    @apply block text-sm font-medium mb-1.5;
+    color: hsl(var(--content-secondary));
+  }
+
+  .form-select {
+    @apply form-input appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.25rem;
+    padding-right: 2.25rem;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    @apply fixed inset-0 z-40 flex items-center justify-center p-4;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Table action links */
+  .action-link {
+    @apply text-xs font-medium cursor-pointer;
+    transition: var(--transition-fast);
+  }
+  .action-link-primary {
+    @apply action-link;
+    color: hsl(var(--brand-500));
+  }
+  .action-link-primary:hover {
+    color: hsl(var(--brand-600));
+  }
+  .action-link-danger {
+    @apply action-link;
+    color: hsl(var(--danger));
+  }
+  .action-link-danger:hover {
+    opacity: 0.8;
+  }
+
+  /* Row overdue highlight */
+  .row-overdue {
+    border-left: 3px solid hsl(var(--danger));
+    background: hsla(0, 84%, 60%, 0.03);
+  }
+}
