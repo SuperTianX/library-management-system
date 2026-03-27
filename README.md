@@ -1,6 +1,6 @@
 # 智慧图书管理系统
 
-基于 Vue 3 + TypeScript + Vite + Tailwind CSS + ECharts 构建的现代化图书管理系统前端。
+基于 Vue 3 + TypeScript + Vite + Tailwind CSS + ECharts 构建的现代化图书管理系统前端（完全由Qoder生成）。
 
 ## 技术栈
 
